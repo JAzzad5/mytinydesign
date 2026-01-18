@@ -10,7 +10,7 @@
         <h2>Información de Contacto</h2>
 
         <div class="info-item">
-          <span class="icon">📧</span>
+          <v-icon class="icon" color="#ff6b9d" size="large">mdi-email</v-icon>
           <div>
             <h3>Email</h3>
             <p>contacto@mytinydesign.com</p>
@@ -18,23 +18,23 @@
         </div>
 
         <div class="info-item">
-          <span class="icon">📱</span>
+          <v-icon class="icon" color="#ff6b9d" size="large">mdi-phone</v-icon>
           <div>
             <h3>Teléfono</h3>
-            <p>+1 (555) 123-4567</p>
+            <p>+504 3366-3733</p>
           </div>
         </div>
 
         <div class="info-item">
-          <span class="icon">📍</span>
+          <v-icon class="icon" color="#ff6b9d" size="large">mdi-map-marker</v-icon>
           <div>
             <h3>Ubicación</h3>
-            <p>Ciudad de México, México</p>
+            <p>La Ceiba, Atlántida, Honduras</p>
           </div>
         </div>
 
         <div class="info-item">
-          <span class="icon">🕐</span>
+          <v-icon class="icon" color="#ff6b9d" size="large">mdi-clock-outline</v-icon>
           <div>
             <h3>Horario</h3>
             <p>Lunes a Viernes: 9:00 AM - 6:00 PM</p>
@@ -45,9 +45,15 @@
         <div class="social-links">
           <h3>Síguenos</h3>
           <div class="social-icons">
-            <a href="#" class="social-icon">📘 Facebook</a>
-            <a href="#" class="social-icon">📷 Instagram</a>
-            <a href="#" class="social-icon">💬 WhatsApp</a>
+            <a href="https://www.facebook.com/mytinydesign" target="_blank" class="social-icon">
+              <v-icon>mdi-facebook</v-icon> Facebook
+            </a>
+            <a href="https://www.instagram.com/my_tinydesign/" target="_blank" class="social-icon">
+              <v-icon>mdi-instagram</v-icon> Instagram
+            </a>
+            <a href="https://wa.me/50499999999" target="_blank" class="social-icon">
+              <v-icon>mdi-whatsapp</v-icon> WhatsApp
+            </a>
           </div>
         </div>
       </div>
@@ -152,15 +158,17 @@ const handleSubmit = () => {
 <style scoped>
 .contacto-view {
   min-height: 100vh;
-  padding: 2rem 1rem;
+  padding: 3rem 4rem;
+  width: 100%;
 }
 
 .hero {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 4rem 4rem;
   background: linear-gradient(135deg, #ffd4e5 0%, #f5e6ff 100%);
-  border-radius: 20px;
-  margin-bottom: 3rem;
+  border-radius: 0;
+  margin-bottom: 4rem;
+  width: 100%;
 }
 
 .hero h1 {
@@ -175,11 +183,11 @@ const handleSubmit = () => {
 }
 
 .contacto-container {
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  gap: 4rem;
 }
 
 .contacto-info h2,

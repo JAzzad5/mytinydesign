@@ -74,15 +74,17 @@ const servicios = ref([
 <style scoped>
 .servicios-view {
   min-height: 100vh;
-  padding: 2rem 1rem;
+  padding: 3rem 4rem;
+  width: 100%;
 }
 
 .hero {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 4rem 4rem;
   background: linear-gradient(135deg, #e6d5f5 0%, #ffd4e5 100%);
-  border-radius: 20px;
-  margin-bottom: 3rem;
+  border-radius: 0;
+  margin-bottom: 4rem;
+  width: 100%;
 }
 
 .hero h1 {
@@ -98,9 +100,9 @@ const servicios = ref([
 
 .servicios-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
-  max-width: 1200px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  max-width: 1600px;
   margin: 0 auto;
 }
 

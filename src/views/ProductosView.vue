@@ -18,52 +18,63 @@ import ProductCard from '../components/ProductCard.vue'
 const productos = ref([
   {
     id: 1,
-    nombre: 'Cake Topper Personalizado',
+    nombre: 'Cake Topper Profesiones',
     descripcion:
-      'Decoración única para tu pastel, personalizada con el nombre y tema que prefieras',
-    precio: 15.0,
-    imagen: 'https://via.placeholder.com/300x300/FFD4E5/8B5A8F?text=Cake+Topper',
+      'Cake Topper personalizado con temática de profesiones. Elaborado con logo de psicología y maestra con manzana. Sencillo pero lindo.',
+    precio: 350.0,
+    imagen: '/images/psicologa.jpg',
     categoria: 'cake-toppers',
+    instagramUrl: 'https://www.instagram.com/p/DSxnr-MgFrK/',
   },
   {
     id: 2,
-    nombre: 'Diploma de Graduación',
-    descripcion: 'Diplomas elegantes para celebrar logros especiales',
-    precio: 20.0,
-    imagen: 'https://via.placeholder.com/300x300/E6D5F5/8B5A8F?text=Diploma',
-    categoria: 'diplomas',
+    nombre: 'Happy Birthday Personalizado',
+    descripcion:
+      'Cake Topper personalizado con marco de foto temático. Diseño "Happy Birthday" con nombre personalizado.',
+    precio: 400.0,
+    imagen: '/images/naruto.jpg',
+    categoria: 'cake-toppers',
+    instagramUrl: 'https://www.instagram.com/p/DP42r9bDFMm/',
   },
   {
     id: 3,
-    nombre: 'Set de Útiles Escolares',
-    descripcion: 'Conjunto de útiles decorados con papel y motivos divertidos',
-    precio: 25.0,
-    imagen: 'https://via.placeholder.com/300x300/FFE4F0/8B5A8F?text=Útiles',
-    categoria: 'utiles',
+    nombre: 'Cake Topper Meditación',
+    descripcion:
+      'Cake Topper con temática de meditación. Realizado con cartulina metálica plateada.',
+    precio: 380.0,
+    imagen: '/images/meditacion.jpg',
+    categoria: 'cake-toppers',
+    instagramUrl: 'https://www.instagram.com/p/DSGhasBAJys/',
   },
   {
     id: 4,
-    nombre: 'Invitaciones Personalizadas',
-    descripcion: 'Invitaciones hechas a mano para cualquier ocasión especial',
-    precio: 12.0,
-    imagen: 'https://via.placeholder.com/300x300/F5E6FF/8B5A8F?text=Invitaciones',
-    categoria: 'otros',
+    nombre: 'Big Hero 6 Cake Topper',
+    descripcion:
+      'Cake Topper con la temática de la película Grandes Héroes 6 - Baymax. Perfecto para fans de Disney.',
+    precio: 450.0,
+    imagen: '/images/bighero.jpg',
+    categoria: 'cake-toppers',
+    instagramUrl: 'https://www.instagram.com/p/DRNnjDYkZES/',
   },
   {
     id: 5,
-    nombre: 'Banderines Decorativos',
-    descripcion: 'Banderines de papel para decorar fiestas y eventos',
-    precio: 18.0,
-    imagen: 'https://via.placeholder.com/300x300/FFD4E5/8B5A8F?text=Banderines',
-    categoria: 'otros',
+    nombre: 'Honda Civic Racing Topper',
+    descripcion:
+      'Cake Topper personalizado con modelo de carro Honda Civic y temática de carreras. Ideal para amantes de los autos.',
+    precio: 500.0,
+    imagen: '/images/hondacivic.jpg',
+    categoria: 'cake-toppers',
+    instagramUrl: 'https://www.instagram.com/p/DQFIcs8AJHU/',
   },
   {
     id: 6,
-    nombre: 'Tarjetas de Felicitación',
-    descripcion: 'Tarjetas artesanales para toda ocasión',
-    precio: 8.0,
-    imagen: 'https://via.placeholder.com/300x300/E6D5F5/8B5A8F?text=Tarjetas',
-    categoria: 'otros',
+    nombre: 'Cake Topper Dinosaurios',
+    descripcion:
+      'Cake Topper decorado con temática de dinosaurios. Perfecto para fiestas infantiles.',
+    precio: 280.0,
+    imagen: '/images/dinosaurios.jpg',
+    categoria: 'cake-toppers',
+    instagramUrl: 'https://www.instagram.com/p/DSiMxCdgCbz/',
   },
 ])
 </script>
@@ -71,15 +82,17 @@ const productos = ref([
 <style scoped>
 .productos-view {
   min-height: 100vh;
-  padding: 2rem 1rem;
+  padding: 3rem 4rem;
+  width: 100%;
 }
 
 .hero {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 4rem 4rem;
   background: linear-gradient(135deg, #ffd4e5 0%, #e6d5f5 100%);
-  border-radius: 20px;
-  margin-bottom: 3rem;
+  border-radius: 0;
+  margin-bottom: 4rem;
+  width: 100%;
 }
 
 .hero h1 {
@@ -95,9 +108,9 @@ const productos = ref([
 
 .productos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 2rem;
-  max-width: 1200px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1600px;
   margin: 0 auto;
 }
 

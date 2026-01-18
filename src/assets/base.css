@@ -1,50 +1,50 @@
-/* color palette - MyTiny Design Pastel Theme */
+/* color palette - MyTiny Design Sweet Theme */
 :root {
   --vt-c-white: #ffffff;
   --vt-c-white-soft: #fff5fa;
   --vt-c-white-mute: #ffe4f0;
 
-  /* Paleta de colores pastel rosa y morado */
-  --pastel-pink: #ffd4e5;
-  --pastel-pink-light: #ffe4f0;
-  --pastel-pink-dark: #ffc4d9;
+  /* Paleta de colores rosa y turquesa/menta */
+  --pastel-pink: #ffb3c6;
+  --pastel-pink-light: #ffd4e5;
+  --pastel-pink-dark: #ff8fad;
 
-  --pastel-purple: #e6d5f5;
-  --pastel-purple-light: #f5e6ff;
-  --pastel-purple-dark: #d4c4e5;
+  --pastel-mint: #a8e6cf;
+  --pastel-mint-light: #c8f5e0;
+  --pastel-mint-dark: #88d6af;
 
-  --pastel-lavender: #c4a3d1;
-  --primary-purple: #8b5a8f;
-  --secondary-purple: #a67ba5;
-  --accent-purple: #b88bb8;
+  --pastel-turquoise: #7fd9d1;
+  --primary-pink: #ff6b9d;
+  --secondary-pink: #ff8fad;
+  --accent-mint: #5fcfb8;
 
   --vt-c-black: #181818;
   --vt-c-black-soft: #222222;
   --vt-c-black-mute: #282828;
 
-  --vt-c-indigo: #8b5a8f;
+  --vt-c-indigo: #ff6b9d;
 
-  --vt-c-divider-light-1: rgba(230, 213, 245, 0.5);
-  --vt-c-divider-light-2: rgba(230, 213, 245, 0.3);
+  --vt-c-divider-light-1: rgba(168, 230, 207, 0.5);
+  --vt-c-divider-light-2: rgba(168, 230, 207, 0.3);
   --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
   --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
 
-  --vt-c-text-light-1: var(--primary-purple);
-  --vt-c-text-light-2: rgba(139, 90, 143, 0.7);
+  --vt-c-text-light-1: var(--primary-pink);
+  --vt-c-text-light-2: rgba(255, 107, 157, 0.7);
   --vt-c-text-dark-1: var(--vt-c-white);
   --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
 }
 
 /* semantic color variables for this project */
 :root {
-  --color-background: #fff9fc;
+  --color-background: #ffffff;
   --color-background-soft: var(--vt-c-white-soft);
   --color-background-mute: var(--vt-c-white-mute);
 
   --color-border: var(--vt-c-divider-light-2);
   --color-border-hover: var(--vt-c-divider-light-1);
 
-  --color-heading: var(--primary-purple);
+  --color-heading: var(--primary-pink);
   --color-text: #555;
 
   --section-gap: 160px;
@@ -55,11 +55,15 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
+  padding: 0;
   font-weight: normal;
 }
 
 body {
   min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   color: var(--color-text);
   background: var(--color-background);
   transition:
@@ -83,4 +87,5 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
