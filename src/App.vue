@@ -23,8 +23,13 @@ const cartStore = useCartStore()
             </span>
           </div>
           <div class="social-links">
-            <a href="#" class="social-link">
-              <v-icon>mdi-facebook</v-icon>
+            <a
+              href="https://www.tiktok.com/@mytinydesign"
+              target="_blank"
+              rel="noreferrer"
+              class="social-link"
+            >
+              <v-icon>mdi-music-note</v-icon>
             </a>
             <a
               href="https://www.instagram.com/my_tinydesign/"
@@ -53,8 +58,8 @@ const cartStore = useCartStore()
       <nav class="main-nav">
         <div class="nav-container">
           <RouterLink to="/" class="logo">
-            <span class="logo-text">MyTiny</span>
-            <span class="logo-subtext">Design</span>
+            <img src="/src/assets/logoMyTiny.png" alt="MyTinyDesign logo" class="logo-img" />
+            <div class="logo-text-group"></div>
           </RouterLink>
 
           <div class="nav-links">
@@ -106,7 +111,7 @@ const cartStore = useCartStore()
           </div>
           <div class="footer-section">
             <h4>Síguenos</h4>
-            <p>Facebook | Instagram | WhatsApp</p>
+            <p>Tiktok | Instagram | WhatsApp</p>
           </div>
         </div>
         <div class="footer-bottom">
@@ -177,7 +182,6 @@ const cartStore = useCartStore()
 /* Navegación blanca */
 .main-nav {
   background: white;
-  padding: 1rem 0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   position: sticky;
   top: 0;
@@ -197,8 +201,20 @@ const cartStore = useCartStore()
 .logo {
   text-decoration: none;
   display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.logo-text-group {
+  display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  line-height: 1.1;
 }
 
 .logo-text {

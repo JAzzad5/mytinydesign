@@ -21,7 +21,7 @@
           <v-icon class="icon" color="#ff6b9d" size="large">mdi-phone</v-icon>
           <div>
             <h3>Teléfono</h3>
-            <p>+504 3366-3733</p>
+            <p>+504 9999-9999</p>
           </div>
         </div>
 
@@ -45,10 +45,10 @@
         <div class="social-links">
           <h3>Síguenos</h3>
           <div class="social-icons">
-            <a href="https://www.facebook.com/mytinydesign" target="_blank" class="social-icon">
-              <v-icon>mdi-facebook</v-icon> Facebook
+            <a href="https://www.tiktok.com/@mytinydesign" target="_blank" class="social-icon">
+              <v-icon>mdi-music-note</v-icon> TikTok
             </a>
-            <a href="https://www.instagram.com/my_tinydesign/" target="_blank" class="social-icon">
+            <a href="https://www.instagram.com/my_tinydesign" target="_blank" class="social-icon">
               <v-icon>mdi-instagram</v-icon> Instagram
             </a>
             <a href="https://wa.me/50499999999" target="_blank" class="social-icon">

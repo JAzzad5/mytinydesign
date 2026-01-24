@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
 /* color palette - MyTiny Design Sweet Theme */
 :root {
   --vt-c-white: #ffffff;
@@ -71,7 +73,7 @@ body {
     background-color 0.5s;
   line-height: 1.6;
   font-family:
-    Inter,
+    'Inter',
     -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
@@ -88,4 +90,20 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.logo-text,
+.logo-subtext,
+.btn,
+.nav-links a,
+.hero-content h1,
+.hero-content .tagline {
+  font-family: 'Baloo 2', 'Inter', 'Segoe UI', sans-serif;
+  letter-spacing: -0.3px;
 }
