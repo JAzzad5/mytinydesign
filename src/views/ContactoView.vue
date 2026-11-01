@@ -1,124 +1,107 @@
 <template>
   <div class="contacto-view">
-    <section class="hero">
-      <h1>Contáctanos</h1>
-      <p>¿Tienes una idea? ¡Nos encantaría escucharla!</p>
-    </section>
+    <PageHeader
+      kicker="¡hola!"
+      title="Contáctanos"
+      subtitle="¿Tienes una idea? ¡Nos encantaría escucharla!"
+      color="butter"
+    />
 
-    <div class="contacto-container">
-      <div class="contacto-info">
-        <h2>Información de Contacto</h2>
+    <div class="contenido paper-dots">
+      <div class="contacto-container">
+        <div class="contacto-info">
+          <h2>Información de contacto</h2>
 
-        <div class="info-item">
-          <v-icon class="icon" color="#ff6b9d" size="large">mdi-email</v-icon>
-          <div>
-            <h3>Email</h3>
-            <p>contacto@mytinydesign.com</p>
+          <div class="info-grid">
+            <div v-for="info in infoItems" :key="info.titulo" class="info-item" :class="info.color">
+              <span class="info-icon">
+                <v-icon size="24">{{ info.icono }}</v-icon>
+              </span>
+              <div>
+                <h3>{{ info.titulo }}</h3>
+                <p v-for="linea in info.lineas" :key="linea">{{ linea }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-card">
+            <span class="washi washi--mint"></span>
+            <h3>Síguenos</h3>
+            <div class="social-icons">
+              <a
+                href="https://www.tiktok.com/@my_tinydesigns"
+                target="_blank"
+                rel="noreferrer"
+                class="social-icon"
+              >
+                <v-icon>mdi-music-note</v-icon> TikTok
+              </a>
+              <a
+                href="https://www.instagram.com/my_tinydesigns"
+                target="_blank"
+                rel="noreferrer"
+                class="social-icon"
+              >
+                <v-icon>mdi-instagram</v-icon> Instagram
+              </a>
+              <a
+                href="https://wa.me/50433663733"
+                target="_blank"
+                rel="noreferrer"
+                class="social-icon"
+              >
+                <v-icon>mdi-whatsapp</v-icon> WhatsApp
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="info-item">
-          <v-icon class="icon" color="#ff6b9d" size="large">mdi-phone</v-icon>
-          <div>
-            <h3>Teléfono</h3>
-            <p>+504 9999-9999</p>
-          </div>
+        <div class="contacto-form">
+          <span class="washi"></span>
+          <h2>Envíanos un mensaje</h2>
+          <p class="form-nota">
+            <v-icon size="18" color="#25d366">mdi-whatsapp</v-icon>
+            Tu mensaje se abrirá en WhatsApp, listo para enviar.
+          </p>
+          <form @submit.prevent="handleSubmit">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input
+                type="text"
+                id="nombre"
+                v-model="formData.nombre"
+                required
+                placeholder="Tu nombre completo"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="asunto">Asunto</label>
+              <select id="asunto" v-model="formData.asunto" required>
+                <option value="">Selecciona una opción</option>
+                <option v-for="opcion in asuntos" :key="opcion" :value="opcion">
+                  {{ opcion }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea
+                id="mensaje"
+                v-model="formData.mensaje"
+                rows="5"
+                required
+                placeholder="Cuéntanos sobre tu proyecto o consulta..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-cute btn-cute--whatsapp submit-btn">
+              <v-icon size="20">mdi-whatsapp</v-icon>
+              Enviar por WhatsApp
+            </button>
+          </form>
         </div>
-
-        <div class="info-item">
-          <v-icon class="icon" color="#ff6b9d" size="large">mdi-map-marker</v-icon>
-          <div>
-            <h3>Ubicación</h3>
-            <p>La Ceiba, Atlántida, Honduras</p>
-          </div>
-        </div>
-
-        <div class="info-item">
-          <v-icon class="icon" color="#ff6b9d" size="large">mdi-clock-outline</v-icon>
-          <div>
-            <h3>Horario</h3>
-            <p>Lunes a Viernes: 9:00 AM - 6:00 PM</p>
-            <p>Sábados: 10:00 AM - 2:00 PM</p>
-          </div>
-        </div>
-
-        <div class="social-links">
-          <h3>Síguenos</h3>
-          <div class="social-icons">
-            <a href="https://www.tiktok.com/@mytinydesign" target="_blank" class="social-icon">
-              <v-icon>mdi-music-note</v-icon> TikTok
-            </a>
-            <a href="https://www.instagram.com/my_tinydesign" target="_blank" class="social-icon">
-              <v-icon>mdi-instagram</v-icon> Instagram
-            </a>
-            <a href="https://wa.me/50499999999" target="_blank" class="social-icon">
-              <v-icon>mdi-whatsapp</v-icon> WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="contacto-form">
-        <h2>Envíanos un Mensaje</h2>
-        <form @submit.prevent="handleSubmit">
-          <div class="form-group">
-            <label for="nombre">Nombre</label>
-            <input
-              type="text"
-              id="nombre"
-              v-model="formData.nombre"
-              required
-              placeholder="Tu nombre completo"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              v-model="formData.email"
-              required
-              placeholder="tu@email.com"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="telefono">Teléfono (opcional)</label>
-            <input
-              type="tel"
-              id="telefono"
-              v-model="formData.telefono"
-              placeholder="+1 (555) 123-4567"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="asunto">Asunto</label>
-            <select id="asunto" v-model="formData.asunto" required>
-              <option value="">Selecciona una opción</option>
-              <option value="cotizacion">Solicitar Cotización</option>
-              <option value="pedido">Hacer un Pedido</option>
-              <option value="pregunta">Hacer una Pregunta</option>
-              <option value="otro">Otro</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="mensaje">Mensaje</label>
-            <textarea
-              id="mensaje"
-              v-model="formData.mensaje"
-              rows="5"
-              required
-              placeholder="Cuéntanos sobre tu proyecto o consulta..."
-            ></textarea>
-          </div>
-
-          <button type="submit" class="submit-btn">
-            {{ enviado ? '✓ Mensaje Enviado' : 'Enviar Mensaje' }}
-          </button>
-        </form>
       </div>
     </div>
   </div>
@@ -126,151 +109,194 @@
 
 <script setup>
 import { ref } from 'vue'
+import PageHeader from '../components/PageHeader.vue'
+
+const infoItems = [
+  {
+    icono: 'mdi-email-outline',
+    titulo: 'Email',
+    lineas: ['contacto@mytinydesign.com'],
+    color: 'pink',
+  },
+  {
+    icono: 'mdi-phone-outline',
+    titulo: 'Teléfono',
+    lineas: ['+504 3366-3733'],
+    color: 'mint',
+  },
+  {
+    icono: 'mdi-map-marker-outline',
+    titulo: 'Ubicación',
+    lineas: ['La Ceiba, Atlántida, Honduras'],
+    color: 'lavender',
+  },
+  {
+    icono: 'mdi-clock-outline',
+    titulo: 'Horario',
+    lineas: ['Lunes a Viernes: 9:00 AM - 6:00 PM', 'Sábados: 10:00 AM - 2:00 PM'],
+    color: 'butter',
+  },
+]
+
+const asuntos = ['Solicitar cotización', 'Hacer un pedido', 'Hacer una pregunta', 'Otro']
 
 const formData = ref({
   nombre: '',
-  email: '',
-  telefono: '',
   asunto: '',
   mensaje: '',
 })
 
-const enviado = ref(false)
-
 const handleSubmit = () => {
-  console.log('Formulario enviado:', formData.value)
-  enviado.value = true
+  const { nombre, asunto, mensaje } = formData.value
+  const texto =
+    `¡Hola! Soy *${nombre.trim()}*.
+` +
+    `*Asunto:* ${asunto}
 
-  // Reset después de 3 segundos
-  setTimeout(() => {
-    formData.value = {
-      nombre: '',
-      email: '',
-      telefono: '',
-      asunto: '',
-      mensaje: '',
-    }
-    enviado.value = false
-  }, 3000)
+` +
+    mensaje.trim()
+  window.open(`https://wa.me/50433663733?text=${encodeURIComponent(texto)}`, '_blank')
 }
 </script>
 
 <style scoped>
 .contacto-view {
-  min-height: 100vh;
-  padding: 3rem 4rem;
   width: 100%;
 }
 
-.hero {
-  text-align: center;
-  padding: 4rem 4rem;
-  background: linear-gradient(135deg, #ffd4e5 0%, #f5e6ff 100%);
-  border-radius: 0;
-  margin-bottom: 4rem;
-  width: 100%;
-}
-
-.hero h1 {
-  font-size: 2.5rem;
-  color: #8b5a8f;
-  margin-bottom: 1rem;
-}
-
-.hero p {
-  font-size: 1.2rem;
-  color: #a67ba5;
+.contenido {
+  padding: 3rem var(--gutter) 2rem;
 }
 
 .contacto-container {
-  max-width: 1600px;
+  max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
 }
 
 .contacto-info h2,
 .contacto-form h2 {
-  color: #8b5a8f;
-  margin-bottom: 2rem;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
   font-size: 1.8rem;
 }
 
-.info-item {
-  display: flex;
+.info-grid {
+  display: grid;
   gap: 1rem;
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background: #fff5fa;
-  border-radius: 12px;
-  border-left: 4px solid #e6d5f5;
 }
 
-.info-item .icon {
-  font-size: 2rem;
+.info-item {
+  --tone: var(--pink-light);
+  --tone-ink: var(--pink-strong);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.1rem 1.2rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  border-left: 6px solid var(--tone);
+}
+
+.info-item.mint {
+  --tone: var(--mint);
+  --tone-ink: var(--teal);
+}
+
+.info-item.lavender {
+  --tone: var(--lavender);
+  --tone-ink: var(--plum);
+}
+
+.info-item.butter {
+  --tone: var(--butter);
+  --tone-ink: #c27a2c;
+}
+
+.info-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--tone-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .info-item h3 {
-  color: #8b5a8f;
-  margin-bottom: 0.5rem;
   font-size: 1.1rem;
+  margin-bottom: 0.15rem;
 }
 
 .info-item p {
-  color: #666;
-  margin: 0.2rem 0;
+  color: var(--ink-soft);
 }
 
-.social-links {
+.social-card {
+  position: relative;
   margin-top: 2rem;
-  padding: 1.5rem;
-  background: linear-gradient(135deg, #ffe4f0 0%, #e6d5f5 100%);
-  border-radius: 12px;
+  padding: 1.8rem 1.5rem 1.5rem;
+  background: var(--mint-light);
+  border-radius: var(--radius);
 }
 
-.social-links h3 {
-  color: #8b5a8f;
+.social-card h3 {
   margin-bottom: 1rem;
+  font-size: 1.3rem;
 }
 
 .social-icons {
   display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+  flex-wrap: wrap;
+  gap: 0.7rem;
 }
 
 .social-icon {
-  display: inline-block;
-  padding: 0.8rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
   background: white;
-  border-radius: 8px;
-  color: #8b5a8f;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  font-weight: 500;
+  border-radius: 999px;
+  color: var(--teal);
+  font-weight: 700;
+  transition: all 0.2s ease;
 }
 
 .social-icon:hover {
-  background: #ffd4e5;
-  transform: translateX(5px);
+  background: var(--pink-strong);
+  color: white;
+  transform: translateY(-2px) rotate(-2deg);
 }
 
 .contacto-form {
+  position: relative;
   background: white;
-  padding: 2rem;
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(139, 90, 143, 0.1);
+  padding: 2.4rem 2rem 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  /* Renglones de cuaderno */
+  background-image: repeating-linear-gradient(
+    transparent 0 31px,
+    rgba(127, 217, 209, 0.15) 31px 32px
+  );
 }
 
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 0.5rem;
-  color: #8b5a8f;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
@@ -278,11 +304,13 @@ const handleSubmit = () => {
 .form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 0.8rem;
-  border: 2px solid #e6d5f5;
-  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--lavender);
+  border-radius: 14px;
   font-size: 1rem;
-  transition: all 0.3s ease;
+  background: white;
+  color: var(--ink);
+  transition: all 0.2s ease;
   font-family: inherit;
 }
 
@@ -290,44 +318,33 @@ const handleSubmit = () => {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #c4a3d1;
-  box-shadow: 0 0 0 3px rgba(230, 213, 245, 0.3);
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px var(--pink-light);
 }
 
 .submit-btn {
   width: 100%;
-  padding: 1rem;
-  background: linear-gradient(135deg, #e6d5f5 0%, #ffd4e5 100%);
-  color: #8b5a8f;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s ease;
 }
 
-.submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(139, 90, 143, 0.3);
+.form-nota {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin: -0.8rem 0 1.2rem;
 }
 
-.submit-btn:active {
-  transform: translateY(0);
-}
-
-@media (max-width: 768px) {
-  .hero h1 {
-    font-size: 2rem;
-  }
-
+@media (max-width: 860px) {
   .contacto-container {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
   }
+}
 
+@media (max-width: 520px) {
   .contacto-form {
-    padding: 1.5rem;
+    padding: 2rem 1.2rem 1.5rem;
   }
 }
 </style>

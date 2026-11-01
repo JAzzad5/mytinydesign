@@ -1,5 +1,8 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
+import { calcularPrecioFinal, normalizarItem } from '../utils/catalogo'
+
+const minimoDe = (item) => Math.max(1, Number(item?.pedidoMinimo) || 1)
 
 export const useCartStore = defineStore('cart', () => {
   const items = ref([])
@@ -11,9 +14,11 @@ export const useCartStore = defineStore('cart', () => {
     if (existingItem) {
       existingItem.cantidad++
     } else {
+      const item = normalizarItem(producto)
       items.value.push({
-        ...producto,
-        cantidad: 1,
+        ...item,
+        precioFinal: calcularPrecioFinal(item),
+        cantidad: minimoDe(item),
         descripcionPersonalizada: '',
       })
     }
@@ -29,7 +34,7 @@ export const useCartStore = defineStore('cart', () => {
   const updateQuantity = (productId, cantidad) => {
     const item = items.value.find((item) => item.id === productId)
     if (item) {
-      item.cantidad = Math.max(1, cantidad)
+      item.cantidad = Math.max(minimoDe(item), Math.floor(Number(cantidad) || 0))
     }
   }
 
@@ -61,7 +66,7 @@ export const useCartStore = defineStore('cart', () => {
   })
 
   const totalPrice = computed(() => {
-    return items.value.reduce((total, item) => total + item.precio * item.cantidad, 0)
+    return items.value.reduce((total, item) => total + item.precioFinal * item.cantidad, 0)
   })
 
   const generateWhatsAppMessage = () => {
@@ -70,14 +75,24 @@ export const useCartStore = defineStore('cart', () => {
     items.value.forEach((item, index) => {
       message += `${index + 1}. *${item.nombre}*\n`
       message += `   Cantidad: ${item.cantidad}\n`
-      message += `   Precio unitario: L ${item.precio.toFixed(2)}\n`
+      message += `   Precio unitario: L ${item.precioFinal.toFixed(2)}\n`
       if (item.descripcionPersonalizada) {
         message += `   Personalización: ${item.descripcionPersonalizada}\n`
       }
-      message += `   Subtotal: L ${(item.precio * item.cantidad).toFixed(2)}\n\n`
+      message += `   Subtotal: L ${(item.precioFinal * item.cantidad).toFixed(2)}\n\n`
     })
 
     message += `*Total aproximado: L ${totalPrice.value.toFixed(2)}*\n\n`
+
+    const conAnticipo = items.value.filter((item) => Number(item.anticipoPorcentaje) > 0)
+    if (conAnticipo.length) {
+      message += '*Nota sobre anticipo:*\n'
+      conAnticipo.forEach((item) => {
+        message += `- ${item.nombre}: ${item.anticipoPorcentaje}% de anticipo\n`
+      })
+      message += '\n'
+    }
+
     message += '¿Podrían confirmar la disponibilidad y el precio final?'
 
     return encodeURIComponent(message)
@@ -105,5 +120,6 @@ export const useCartStore = defineStore('cart', () => {
     totalPrice,
     generateWhatsAppMessage,
     sendWhatsApp,
+    minimoDe,
   }
 })

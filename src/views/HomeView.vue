@@ -3,98 +3,148 @@
     <section class="hero-section">
       <!-- Patrón de fondo con íconos -->
       <div class="hero-pattern">
-        <PencilIcon class="pattern-icon" style="top: 10%; left: 8%; transform: rotate(-15deg)" />
-        <AcademicCapIcon
-          class="pattern-icon"
-          style="top: 20%; right: 12%; transform: rotate(20deg)"
-        />
-        <BookOpenIcon class="pattern-icon" style="top: 60%; left: 15%; transform: rotate(10deg)" />
-        <ScissorsIcon
-          class="pattern-icon"
-          style="top: 70%; right: 18%; transform: rotate(-25deg)"
-        />
-        <TagIcon class="pattern-icon" style="top: 35%; left: 5%; transform: rotate(15deg)" />
-        <PencilIcon class="pattern-icon" style="top: 45%; right: 8%; transform: rotate(-10deg)" />
-        <PaintBrushIcon
-          class="pattern-icon"
-          style="top: 75%; left: 25%; transform: rotate(25deg)"
-        />
-        <BookOpenIcon
-          class="pattern-icon"
-          style="top: 15%; right: 22%; transform: rotate(-20deg)"
-        />
+        <PencilIcon class="pattern-icon" style="top: 10%; left: 8%; --rotation: -15deg" />
+        <AcademicCapIcon class="pattern-icon" style="top: 20%; right: 12%; --rotation: 20deg" />
+        <BookOpenIcon class="pattern-icon" style="top: 60%; left: 15%; --rotation: 10deg" />
+        <ScissorsIcon class="pattern-icon" style="top: 70%; right: 18%; --rotation: -25deg" />
+        <TagIcon class="pattern-icon" style="top: 35%; left: 5%; --rotation: 15deg" />
+        <PencilIcon class="pattern-icon" style="top: 45%; right: 8%; --rotation: -10deg" />
+        <PaintBrushIcon class="pattern-icon" style="top: 75%; left: 25%; --rotation: 25deg" />
+        <BookOpenIcon class="pattern-icon" style="top: 15%; right: 22%; --rotation: -20deg" />
       </div>
 
       <div class="hero-content">
+        <span class="hero-pill">✿ Papelería creativa · La Ceiba</span>
         <h1>MyTiny Design</h1>
         <p class="tagline">Creaciones únicas en papel para tus momentos especiales</p>
-        <p class="subtitle">Cake toppers, diplomas, útiles escolares y mucho más</p>
+        <p class="subtitle">Cake toppers, invitaciones, diplomas, stickers y mucho más</p>
         <div class="hero-buttons">
-          <RouterLink to="/productos" class="btn btn-primary">Ver Productos</RouterLink>
-          <RouterLink to="/contacto" class="btn btn-secondary">Contáctanos</RouterLink>
+          <RouterLink to="/productos" class="btn-cute btn-cute--pink">
+            <v-icon size="20">mdi-cake-variant</v-icon> Ver productos
+          </RouterLink>
+          <a
+            href="https://wa.me/50433663733"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-cute btn-cute--white"
+          >
+            <v-icon size="20">mdi-whatsapp</v-icon> Cotiza tu idea
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="featured-section">
-      <h2>Lo que hacemos</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🎂</div>
-          <h3>Cake Toppers</h3>
-          <p>Decoraciones personalizadas para hacer tu pastel único</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎓</div>
-          <h3>Diplomas</h3>
-          <p>Reconocimientos elegantes para celebrar logros</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">✏️</div>
-          <h3>Útiles Escolares</h3>
-          <p>Sets decorados que hacen el estudio más divertido</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎉</div>
-          <h3>Eventos Especiales</h3>
-          <p>Paquetes completos para tus celebraciones</p>
+    <section class="que-hacemos paper-dots">
+      <div class="section-head">
+        <span class="section-kicker">hecho a mano</span>
+        <h2 class="section-title">Lo que hacemos</h2>
+        <p class="section-sub">Detalles de papel pensados para que cada celebración se vea única</p>
+      </div>
+
+      <div class="notes-grid">
+        <div
+          v-for="item in queHacemos"
+          :key="item.titulo"
+          class="note"
+          :class="`note--${item.color}`"
+        >
+          <span class="washi" :class="item.washi"></span>
+          <div class="note-icon">{{ item.icono }}</div>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.texto }}</p>
         </div>
       </div>
     </section>
 
-    <section class="productos-preview">
-      <h2>Nuestros Productos</h2>
-      <p class="section-subtitle">Descubre algunos de nuestros diseños más populares</p>
-
-      <div class="preview-grid">
-        <div v-for="producto in productosDestacados" :key="producto.id" class="preview-card">
-          <div class="preview-image">
-            <img :src="producto.imagen" :alt="producto.nombre" />
-          </div>
-          <div class="preview-content">
-            <h3>{{ producto.nombre }}</h3>
-            <p class="preview-price">L{{ producto.precio.toFixed(2) }}</p>
-            <p class="preview-description">{{ producto.descripcion }}</p>
-          </div>
-        </div>
+    <section class="destacados">
+      <div class="section-head">
+        <span class="section-kicker">los favoritos</span>
+        <h2 class="section-title">Nuestros productos</h2>
+        <p class="section-sub">Algunos de nuestros diseños más queridos</p>
       </div>
 
-      <div class="preview-cta">
-        <RouterLink to="/productos" class="btn btn-primary">Ver Todos los Productos</RouterLink>
+      <div v-if="loading" class="cards-grid">
+        <v-skeleton-loader v-for="n in 4" :key="n" type="image, heading, text" class="rounded-xl" />
       </div>
+
+      <v-alert
+        v-else-if="error"
+        type="error"
+        variant="tonal"
+        class="estado-alert"
+        text="No pudimos cargar los productos destacados."
+      ></v-alert>
+
+      <div v-else-if="productosDestacados.length === 0" class="estado-vacio">
+        <span class="washi washi--mint"></span>
+        <v-icon size="56" color="#ff8fad">mdi-gift-outline</v-icon>
+        <h3>¡Muy pronto!</h3>
+        <p>Estamos preparando nuestros diseños favoritos para mostrártelos aquí.</p>
+      </div>
+
+      <div v-else class="cards-grid">
+        <ProductCard
+          v-for="producto in productosDestacados"
+          :key="producto.id"
+          :producto="producto"
+        />
+      </div>
+
+      <div class="destacados-cta">
+        <RouterLink to="/productos" class="btn-cute btn-cute--mint">
+          Ver todo el catálogo <v-icon size="20">mdi-arrow-right</v-icon>
+        </RouterLink>
+      </div>
+    </section>
+
+    <section class="como-pedir paper-dots">
+      <div class="section-head">
+        <span class="section-kicker">súper fácil</span>
+        <h2 class="section-title">¿Cómo pedir?</h2>
+      </div>
+
+      <ol class="pasos">
+        <li v-for="(paso, index) in pasos" :key="paso.titulo" class="paso">
+          <span class="paso-num">{{ index + 1 }}</span>
+          <span class="paso-icon">
+            <v-icon size="38">{{ paso.icono }}</v-icon>
+          </span>
+          <h3>{{ paso.titulo }}</h3>
+          <p>{{ paso.texto }}</p>
+        </li>
+      </ol>
     </section>
 
     <section class="cta-section">
-      <h2>¿Tienes una idea especial?</h2>
-      <p>Trabajamos contigo para crear diseños personalizados que hagan realidad tu visión</p>
-      <RouterLink to="/servicios" class="btn btn-primary">Conoce nuestros servicios</RouterLink>
+      <div class="cta-card">
+        <span class="washi washi--lavender cta-washi-left"></span>
+        <span class="washi washi--butter cta-washi-right"></span>
+        <span class="cta-kicker">¿tienes una idea especial?</span>
+        <h2>Hagámosla realidad</h2>
+        <p>
+          Cuéntanos la temática, los colores y la fecha de tu evento, y te ayudamos a diseñarlo.
+        </p>
+        <div class="hero-buttons">
+          <a
+            href="https://wa.me/50433663733"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-cute btn-cute--whatsapp"
+          >
+            <v-icon size="20">mdi-whatsapp</v-icon> Escríbenos
+          </a>
+          <RouterLink to="/servicios" class="btn-cute btn-cute--white">Ver servicios</RouterLink>
+        </div>
+      </div>
     </section>
   </div>
 </template>
 
 <script setup>
 import { RouterLink } from 'vue-router'
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import ProductCard from '../components/ProductCard.vue'
+import { getDestacados } from '../services/firebase'
 import {
   PencilIcon,
   AcademicCapIcon,
@@ -104,63 +154,94 @@ import {
   PaintBrushIcon,
 } from '@heroicons/vue/24/outline'
 
-const productosDestacados = ref([
+const queHacemos = [
   {
-    id: 1,
-    nombre: 'Cake Topper Profesiones',
-    descripcion:
-      'Personalizado con temática de profesiones. Elaborado con logo de psicología y maestra con manzana.',
-    precio: 350.0,
-    imagen: '/images/psicologa.jpg',
+    icono: '🎂',
+    titulo: 'Cake Toppers',
+    texto: 'Decoraciones personalizadas para hacer tu pastel único',
+    color: 'pink',
+    washi: 'washi--mint',
   },
   {
-    id: 2,
-    nombre: 'Happy Birthday Personalizado',
-    descripcion: 'Cake Topper con marco de foto temático y nombre personalizado.',
-    precio: 400.0,
-    imagen: '/images/naruto.jpg',
+    icono: '💌',
+    titulo: 'Invitaciones',
+    texto: 'Tarjetas e invitaciones a juego con tu celebración',
+    color: 'butter',
+    washi: '',
   },
   {
-    id: 4,
-    nombre: 'Big Hero 6 Cake Topper',
-    descripcion: 'Temática de la película Grandes Héroes 6 - Baymax. Perfecto para fans de Disney.',
-    precio: 450.0,
-    imagen: '/images/bighero.jpg',
+    icono: '🎓',
+    titulo: 'Diplomas',
+    texto: 'Reconocimientos elegantes para celebrar logros',
+    color: 'lavender',
+    washi: 'washi--butter',
   },
   {
-    id: 5,
-    nombre: 'Honda Civic Racing Topper',
-    descripcion: 'Personalizado con modelo de carro Honda Civic. Ideal para amantes de los autos.',
-    precio: 500.0,
-    imagen: '/images/hondacivic.jpg',
+    icono: '✏️',
+    titulo: 'Útiles y stickers',
+    texto: 'Etiquetas y sets decorados que hacen el estudio más divertido',
+    color: 'mint',
+    washi: 'washi--lavender',
   },
-])
+]
+
+const pasos = [
+  {
+    icono: 'mdi-heart-outline',
+    titulo: 'Elige',
+    texto: 'Explora el catálogo y agrega tus favoritos al carrito.',
+  },
+  {
+    icono: 'mdi-palette-outline',
+    titulo: 'Personaliza',
+    texto: 'Escribe nombres, colores o la temática que quieres.',
+  },
+  {
+    icono: 'mdi-whatsapp',
+    titulo: 'Cotiza',
+    texto: 'Envía tu pedido por WhatsApp y confirmamos los detalles.',
+  },
+  {
+    icono: 'mdi-gift-outline',
+    titulo: '¡Recibe!',
+    texto: 'Preparamos tu pedido con mucho cariño y te lo entregamos.',
+  },
+]
+
+const productosDestacados = ref([])
+const loading = ref(true)
+const error = ref(null)
+
+onMounted(async () => {
+  try {
+    productosDestacados.value = (await getDestacados()).slice(0, 8)
+  } catch (e) {
+    console.error('Error cargando destacados', e)
+    error.value = e
+  } finally {
+    loading.value = false
+  }
+})
 </script>
 
 <style scoped>
 .home-view {
   width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
 }
 
+/* ---------- Hero (menta, muescas e íconos flotantes) ---------- */
 .hero-section {
   background: linear-gradient(135deg, #a8e6cf 0%, #7fd9d1 100%);
-  padding: 6rem 4rem 8rem 4rem;
-  margin: 0;
+  padding: 6rem var(--gutter) 8rem;
   text-align: center;
   width: 100%;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .hero-pattern {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   opacity: 0.7;
   pointer-events: none;
 }
@@ -170,6 +251,7 @@ const productosDestacados = ref([
   width: 60px;
   height: 60px;
   color: white;
+  transform: rotate(var(--rotation, 0deg));
   animation: float 6s ease-in-out infinite;
 }
 
@@ -194,6 +276,8 @@ const productosDestacados = ref([
 .hero-content {
   position: relative;
   z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
 }
 
 .hero-section::after {
@@ -203,32 +287,47 @@ const productosDestacados = ref([
   left: 0;
   right: 0;
   height: 40px;
-  background: radial-gradient(circle at 20px 0, transparent 20px, white 20px);
+  background: radial-gradient(circle at 20px 0, transparent 20px, var(--paper) 20px);
   background-size: 40px 40px;
   background-position: 0 0;
 }
 
+.hero-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.35rem 1.1rem;
+  border-radius: 999px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 3px 0 rgba(47, 143, 134, 0.2);
+  transform: rotate(-2deg);
+}
+
 .hero-content h1 {
-  font-size: 3.5rem;
+  font-size: clamp(2.8rem, 8vw, 4.6rem);
   color: white;
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
   font-weight: 800;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  text-shadow:
+    3px 3px 0 rgba(47, 143, 134, 0.35),
+    0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
 .tagline {
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
   color: white;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
   font-weight: 600;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .subtitle {
   font-size: 1.1rem;
   color: rgba(255, 255, 255, 0.95);
-  margin-bottom: 2rem;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2.2rem;
 }
 
 .hero-buttons {
@@ -238,210 +337,261 @@ const productosDestacados = ref([
   flex-wrap: wrap;
 }
 
-.btn {
-  padding: 1rem 2.5rem;
-  border-radius: 25px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  display: inline-block;
+/* ---------- Lo que hacemos ---------- */
+.que-hacemos {
+  padding: 5rem var(--gutter);
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, #ff6b9d 0%, #ff8fad 100%);
-  color: white;
-  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
-}
-
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
-}
-
-.btn-secondary {
-  background: white;
-  color: #ff6b9d;
-  border: 2px solid white;
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.9);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4);
-}
-
-.featured-section {
-  padding: 5rem 4rem;
-  width: 100%;
-}
-
-.featured-section h2 {
-  text-align: center;
-  font-size: 2.5rem;
-  color: #ff6b9d;
-  margin-bottom: 3rem;
-}
-
-.features-grid {
+.notes-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 3rem;
-  max-width: 1400px;
+  gap: 2.5rem 2rem;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.feature-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 20px;
-  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.1);
+.note {
+  --note-bg: var(--pink-light);
+  position: relative;
+  background: var(--note-bg);
+  padding: 2.4rem 1.6rem 2rem;
+  border-radius: 6px 6px 24px 6px;
   text-align: center;
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+  transform: rotate(-2deg);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+.note:nth-child(2n) {
+  transform: rotate(2deg);
 }
 
-.feature-icon {
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
+.note:hover {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: var(--shadow-pop);
 }
 
-.feature-card h3 {
-  color: #ff6b9d;
-  font-size: 1.4rem;
-  margin-bottom: 0.8rem;
+.note--butter {
+  --note-bg: var(--butter);
 }
 
-.feature-card p {
-  color: #666;
-  line-height: 1.6;
+.note--lavender {
+  --note-bg: var(--lavender);
 }
 
-.cta-section {
-  background: linear-gradient(135deg, #ffe4f0 0%, #ffd4e5 100%);
-  padding: 5rem 4rem;
+.note--mint {
+  --note-bg: var(--mint-light);
+}
+
+.note-icon {
+  font-size: 2.6rem;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.note p {
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+
+/* ---------- Destacados ---------- */
+.destacados {
+  padding: 5rem var(--gutter);
+}
+
+.estado-alert {
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+
+.destacados-cta {
   text-align: center;
-  margin: 5rem 4rem;
-  border-radius: 30px;
+  margin-top: 3rem;
 }
 
-.cta-section h2 {
-  font-size: 2.5rem;
-  color: #ff6b9d;
-  margin-bottom: 1rem;
+/* ---------- Cómo pedir ---------- */
+.como-pedir {
+  padding: 5rem var(--gutter);
 }
 
-.cta-section p {
-  font-size: 1.2rem;
-  color: #ff8fad;
-  margin-bottom: 2rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.productos-preview {
-  padding: 5rem 4rem;
-  width: 100%;
-  background: #fafafa;
-}
-
-.productos-preview h2 {
-  text-align: center;
-  font-size: 2.5rem;
-  color: #ff6b9d;
-  margin-bottom: 1rem;
-}
-
-.section-subtitle {
-  text-align: center;
-  font-size: 1.2rem;
-  color: #666;
-  margin-bottom: 3rem;
-}
-
-.preview-grid {
+.pasos {
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
-  max-width: 1400px;
-  margin: 0 auto 3rem auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
 }
 
-.preview-card {
-  background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.1);
-  transition: all 0.3s ease;
+/* Línea punteada que une los pasos */
+.pasos::before {
+  content: '';
+  position: absolute;
+  top: 46px;
+  left: 12%;
+  right: 12%;
+  border-top: 3px dashed var(--pink);
+  opacity: 0.5;
 }
 
-.preview-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
-}
-
-.preview-image {
-  width: 100%;
-  height: 250px;
-  overflow: hidden;
-  background: #f5f5f5;
-}
-
-.preview-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.preview-content {
-  padding: 1.5rem;
-}
-
-.preview-content h3 {
-  color: #333;
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-  min-height: 2.4em;
-}
-
-.preview-price {
-  color: #ff6b9d;
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-}
-
-.preview-description {
-  color: #666;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  min-height: 4em;
-}
-
-.preview-cta {
+.paso {
+  position: relative;
   text-align: center;
+  padding: 0 0.5rem;
 }
 
-@media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 2.5rem;
+.paso-num {
+  position: absolute;
+  top: -6px;
+  left: calc(50% + 24px);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pink-strong);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 2px 0 #e24f84;
+}
+
+.paso-icon {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: white;
+  color: var(--teal);
+  border: 3px solid var(--mint);
+  margin: 0 auto 1rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paso h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.paso p {
+  color: var(--ink-soft);
+}
+
+/* ---------- CTA ---------- */
+.cta-section {
+  padding: 5rem var(--gutter) 1rem;
+}
+
+.cta-card {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3.5rem 2rem;
+  background: var(--pink-light);
+  border-radius: var(--radius-lg);
+  border: 3px dashed var(--pink);
+  box-shadow: 0 0 0 10px var(--pink-light);
+}
+
+.cta-washi-left {
+  left: 14%;
+  transform: rotate(-8deg);
+}
+
+.cta-washi-right {
+  left: auto;
+  right: 8%;
+  transform: rotate(6deg);
+}
+
+.cta-kicker {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  color: var(--pink-strong);
+}
+
+.cta-card h2 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  margin: 0.2rem 0 0.8rem;
+}
+
+.cta-card p {
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .notes-grid,
+  .pasos {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .tagline {
-    font-size: 1.2rem;
+  .pasos {
+    row-gap: 3rem;
   }
 
-  .features-grid {
+  .pasos::before {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-section {
+    padding: 4rem var(--gutter) 6rem;
+  }
+
+  .pattern-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pasos {
     grid-template-columns: 1fr;
   }
 
-  .preview-grid {
-    grid-template-columns: 1fr;
+  .notes-grid {
+    gap: 2rem 1rem;
+  }
+
+  .note {
+    padding: 1.8rem 0.9rem 1.3rem;
+  }
+
+  .note-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+
+  .note h3 {
+    font-size: 1.1rem;
+  }
+
+  .note p {
+    font-size: 0.85rem;
   }
 
   .hero-buttons {
@@ -449,10 +599,13 @@ const productosDestacados = ref([
     align-items: center;
   }
 
-  .btn {
+  .hero-buttons .btn-cute {
     width: 100%;
     max-width: 300px;
   }
+
+  .cta-card {
+    padding: 3rem 1.2rem;
+  }
 }
 </style>
-

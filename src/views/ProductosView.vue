@@ -1,126 +1,151 @@
 <template>
   <div class="productos-view">
-    <section class="hero">
-      <h1>Nuestros Productos</h1>
-      <p>Descubre nuestra colección de productos hechos con amor y papel</p>
-    </section>
+    <PageHeader
+      kicker="hecho con amor y papel"
+      title="Nuestros productos"
+      subtitle="Cake toppers, invitaciones y detalles listos para personalizar"
+      color="pink"
+    />
 
-    <section class="productos-grid">
-      <ProductCard v-for="producto in productos" :key="producto.id" :producto="producto" />
-    </section>
+    <div class="contenido paper-dots">
+      <section v-if="loading" class="cards-grid">
+        <v-skeleton-loader v-for="n in 6" :key="n" type="image, heading, text" class="rounded-xl" />
+      </section>
+
+      <v-alert
+        v-else-if="error"
+        type="error"
+        variant="tonal"
+        class="estado-alert"
+        title="No pudimos cargar los productos"
+        text="Revisa tu conexión e inténtalo de nuevo."
+      >
+        <template #append>
+          <v-btn variant="text" @click="cargar">Reintentar</v-btn>
+        </template>
+      </v-alert>
+
+      <div v-else-if="productos.length === 0" class="estado-vacio">
+        <span class="washi"></span>
+        <v-icon size="56" color="#b998d6">mdi-package-variant</v-icon>
+        <h3>Pronto tendremos productos aquí</h3>
+        <p>Mientras tanto, escríbenos y cotizamos tu idea.</p>
+      </div>
+
+      <template v-else>
+        <div v-if="categorias.length > 1" class="filtros" role="tablist">
+          <button
+            v-for="cat in [TODAS, ...categorias]"
+            :key="cat"
+            class="filtro"
+            :class="{ activo: categoriaActiva === cat }"
+            role="tab"
+            :aria-selected="categoriaActiva === cat"
+            @click="categoriaActiva = cat"
+          >
+            {{ cat === TODAS ? 'Todos' : cat }}
+          </button>
+        </div>
+
+        <section class="cards-grid">
+          <ProductCard
+            v-for="producto in productosFiltrados"
+            :key="producto.id"
+            :producto="producto"
+          />
+        </section>
+      </template>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import PageHeader from '../components/PageHeader.vue'
 import ProductCard from '../components/ProductCard.vue'
+import { getProductosVisibles } from '../services/firebase'
 
-const productos = ref([
-  {
-    id: 1,
-    nombre: 'Cake Topper Profesiones',
-    descripcion:
-      'Cake Topper personalizado con temática de profesiones. Elaborado con logo de psicología y maestra con manzana. Sencillo pero lindo.',
-    precio: 350.0,
-    imagen: '/images/psicologa.jpg',
-    categoria: 'cake-toppers',
-    instagramUrl: 'https://www.instagram.com/p/DSxnr-MgFrK/',
-  },
-  {
-    id: 2,
-    nombre: 'Happy Birthday Personalizado',
-    descripcion:
-      'Cake Topper personalizado con marco de foto temático. Diseño "Happy Birthday" con nombre personalizado.',
-    precio: 400.0,
-    imagen: '/images/naruto.jpg',
-    categoria: 'cake-toppers',
-    instagramUrl: 'https://www.instagram.com/p/DP42r9bDFMm/',
-  },
-  {
-    id: 3,
-    nombre: 'Cake Topper Meditación',
-    descripcion:
-      'Cake Topper con temática de meditación. Realizado con cartulina metálica plateada.',
-    precio: 380.0,
-    imagen: '/images/meditacion.jpg',
-    categoria: 'cake-toppers',
-    instagramUrl: 'https://www.instagram.com/p/DSGhasBAJys/',
-  },
-  {
-    id: 4,
-    nombre: 'Big Hero 6 Cake Topper',
-    descripcion:
-      'Cake Topper con la temática de la película Grandes Héroes 6 - Baymax. Perfecto para fans de Disney.',
-    precio: 450.0,
-    imagen: '/images/bighero.jpg',
-    categoria: 'cake-toppers',
-    instagramUrl: 'https://www.instagram.com/p/DRNnjDYkZES/',
-  },
-  {
-    id: 5,
-    nombre: 'Honda Civic Racing Topper',
-    descripcion:
-      'Cake Topper personalizado con modelo de carro Honda Civic y temática de carreras. Ideal para amantes de los autos.',
-    precio: 500.0,
-    imagen: '/images/hondacivic.jpg',
-    categoria: 'cake-toppers',
-    instagramUrl: 'https://www.instagram.com/p/DQFIcs8AJHU/',
-  },
-  {
-    id: 6,
-    nombre: 'Cake Topper Dinosaurios',
-    descripcion:
-      'Cake Topper decorado con temática de dinosaurios. Perfecto para fiestas infantiles.',
-    precio: 280.0,
-    imagen: '/images/dinosaurios.jpg',
-    categoria: 'cake-toppers',
-    instagramUrl: 'https://www.instagram.com/p/DSiMxCdgCbz/',
-  },
-])
+const productos = ref([])
+const loading = ref(true)
+const error = ref(null)
+const TODAS = '__todas__'
+const categoriaActiva = ref(TODAS)
+
+const categorias = computed(() =>
+  [...new Set(productos.value.map((p) => p.categoria).filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, 'es'),
+  ),
+)
+
+const productosFiltrados = computed(() =>
+  categoriaActiva.value !== TODAS
+    ? productos.value.filter((p) => p.categoria === categoriaActiva.value)
+    : productos.value,
+)
+
+const cargar = async () => {
+  loading.value = true
+  error.value = null
+  try {
+    productos.value = (await getProductosVisibles()).sort((a, b) =>
+      a.nombre.localeCompare(b.nombre, 'es'),
+    )
+  } catch (e) {
+    console.error('Error cargando productos', e)
+    error.value = e
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(cargar)
 </script>
 
 <style scoped>
 .productos-view {
-  min-height: 100vh;
-  padding: 3rem 4rem;
   width: 100%;
 }
 
-.hero {
-  text-align: center;
-  padding: 4rem 4rem;
-  background: linear-gradient(135deg, #ffd4e5 0%, #e6d5f5 100%);
-  border-radius: 0;
-  margin-bottom: 4rem;
-  width: 100%;
+.contenido {
+  padding: 3rem var(--gutter) 2rem;
+  min-height: 50vh;
 }
 
-.hero h1 {
-  font-size: 2.5rem;
-  color: #8b5a8f;
-  margin-bottom: 1rem;
+.estado-alert {
+  max-width: 600px;
+  margin: 1rem auto;
 }
 
-.hero p {
-  font-size: 1.2rem;
-  color: #a67ba5;
+.filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 auto 3rem;
 }
 
-.productos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
-  max-width: 1600px;
-  margin: 0 auto;
+.filtro {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--pink);
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-@media (max-width: 768px) {
-  .hero h1 {
-    font-size: 2rem;
-  }
+.filtro:hover {
+  background: var(--pink-light);
+  transform: translateY(-2px);
+}
 
-  .productos-grid {
-    grid-template-columns: 1fr;
-  }
+.filtro.activo {
+  background: var(--pink-strong);
+  border-color: var(--pink-strong);
+  color: white;
+  box-shadow: 0 3px 0 #e24f84;
 }
 </style>
